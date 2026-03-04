@@ -1,0 +1,83 @@
+# Custom Helm Values for Rancher
+# Use this file to customize your Rancher installation
+# 
+# Usage:
+#   helm upgrade --install rancher rancher-stable/rancher \
+#     --namespace cattle-system \
+#     --values helm/rancher-values.yaml
+
+# Rancher hostname (change this to your domain)
+hostname: rancher.local
+
+# Number of Rancher server replicas
+replicas: 1  # Increase for HA in production
+
+# Bootstrap password (change in production!)
+bootstrapPassword: "admin"
+
+# Ingress configuration
+ingress:
+  tls:
+    # Options: rancher, letsEncrypt, secret
+    source: rancher  # Use rancher for self-signed certs
+  
+  # For Let's Encrypt (production)
+  # source: letsEncrypt
+  # letsEncrypt:
+  #   email: your-email@example.com
+  #   environment: production
+
+# Resource limits
+resources:
+  limits:
+    cpu: 1000m
+    memory: 2Gi
+  requests:
+    cpu: 500m
+    memory: 1Gi
+
+# Audit logging
+auditLog:
+  level: 0  # 0=off, 1=basic, 2=detailed, 3=full
+  maxAge: 10  # days
+  maxBackup: 10  # number of files
+  maxSize: 100  # MB
+
+# Features
+features: ""
+  # Example features:
+  # "fleet=true,multi-cluster-management=true"
+
+# Extra environment variables
+extraEnv:
+  []
+  # - name: CATTLE_TLS_MIN_VERSION
+  #   value: "1.2"
+
+# Node selector (for multi-node clusters)
+nodeSelector: {}
+  # Example:
+  # node-role.kubernetes.io/master: "true"
+
+# Tolerations (for tainted nodes)
+tolerations: []
+  # Example:
+  # - key: "dedicated"
+  #   operator: "Equal"
+  #   value: "rancher"
+  #   effect: "NoSchedule"
+
+# Affinity rules
+affinity: {}
+
+# Private registry configuration
+# systemDefaultRegistry: "my-registry.com"
+# useBundledSystemChart: false
+
+# Additional trusted CAs
+# additionalTrustedCAs: false
+# privateCA: false
+
+# Proxy configuration (if behind a proxy)
+# proxy: "http://proxy.example.com:8080"
+# noProxy: "127.0.0.0/8,10.0.0.0/8,cattle-system.svc,localhost"

@@ -1,0 +1,46 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Kubernetes
+*.kubeconfig
+kubeconfig
+
+# Secrets and credentials
+secrets/
+*.key
+*.crt
+*.pem
+*-secret.yaml
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Backup files
+*.bak
+backup/
+
+# Helm
+charts/*.tgz
+
+# Local configuration
+local-config/
+*.local
+
+# Build outputs
+dist/
+build/
